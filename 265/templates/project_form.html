@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit project' if project else 'New project' }} · ProjectHub{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('projects') }}">Projects</a> <span>/</span> {{ 'Edit project' if project else 'New project' }}{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">PROJECT DETAILS</div><h1>{{ 'Edit project' if project else 'Create a project' }}</h1><p class="muted">Set up the details and keep your work on track.</p></div></div>
+<form class="form-card" method="post">
+  <div class="form-grid">
+    <label class="full">Project name<input name="name" required maxlength="160" value="{{ request.form.get('name', project.name if project else '') }}" placeholder="e.g. Website redesign"></label>
+    <label class="full">Description<textarea name="description" rows="4" placeholder="What is this project about?">{{ request.form.get('description', project.description if project else '') }}</textarea></label>
+    <label>Status<select name="status">{% for status in statuses %}<option value="{{ status }}" {% if request.form.get('status', project.status if project else 'Planned') == status %}selected{% endif %}>{{ status }}</option>{% endfor %}</select></label>
+    <label>Start date<input type="date" name="start_date" value="{{ request.form.get('start_date', project.start_date if project and project.start_date else '') }}"></label>
+    <label>Due date<input type="date" name="due_date" value="{{ request.form.get('due_date', project.due_date if project and project.due_date else '') }}"></label>
+  </div>
+  <div class="form-actions"><a class="button secondary" href="{{ url_for('projects') }}">Cancel</a><button class="button primary" type="submit">{{ 'Save changes' if project else 'Create project' }}</button></div>
+</form>
+{% if project %}<form class="delete-form" method="post" action="{{ url_for('project_delete', project_id=project.id) }}" onsubmit="return confirm('Delete this project and all its tasks?')"><button class="text-danger" type="submit">Delete project</button></form>{% endif %}
+{% endblock %}

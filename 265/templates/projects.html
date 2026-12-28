@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Projects · ProjectHub{% endblock %}
+{% block breadcrumb %}Projects{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">WORKSPACE</div><h1>Your projects</h1><p class="muted">Organize the work and keep every goal moving.</p></div><a class="button primary" href="{{ url_for('project_new') }}">＋ New project</a></div>
+<section class="panel">
+  <div class="panel-heading"><div><h2>All projects</h2><p class="muted">{{ projects|length }} projects in your workspace</p></div></div>
+  {% if projects %}
+  <div class="table-wrap"><table><thead><tr><th>PROJECT</th><th>STATUS</th><th>TASKS</th><th>DUE DATE</th><th></th></tr></thead><tbody>
+  {% for project in projects %}
+    <tr><td><a class="table-project" href="{{ url_for('project_detail', project_id=project.id) }}"><span class="project-symbol">{{ project.name[:1]|upper }}</span><span><strong>{{ project.name }}</strong><small>{{ project.description or 'No description' }}</small></span></a></td><td><span class="badge {{ project.status|lower|replace(' ', '-') }}">{{ project.status }}</span></td><td>{{ project.done_count or 0 }} / {{ project.task_count }}</td><td>{{ project.due_date or '—' }}</td><td><a class="text-link" href="{{ url_for('project_edit', project_id=project.id) }}">Edit</a></td></tr>
+  {% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state"><div class="empty-icon">▧</div><strong>Your first project starts here</strong><p>Create a project to gather tasks, dates, and progress in one place.</p><a class="button primary" href="{{ url_for('project_new') }}">Create a project</a></div>{% endif %}
+</section>
+{% endblock %}
